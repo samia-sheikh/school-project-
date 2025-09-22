@@ -1,0 +1,146 @@
+<div class="apply-form">
+        <h2>Apply Now</h2>
+        <form id="admissionForm">
+          <input type="text" id="studentName" placeholder="Student Name *" required>
+          <input type="text" id="parentName" placeholder="Parent/Guardian Name *" required>
+          <input type="email" id="email" placeholder="Email Address *" required>
+          <input type="tel" id="phone" placeholder="Phone Number *" required>
+          <select id="grade" required>
+            <option value="">Select Grade *</option>
+            <option>Grade 1</option>
+            <option>Grade 2</option>
+            <option>Grade 3</option>
+            <option>Grade 4</option>
+            <option>Grade 5</option>
+          </select>
+          <input type="text" id="previousSchool" placeholder="Previous School">
+          <textarea id="message" placeholder="Additional Message"></textarea>
+          <button type="submit">Submit Application</button>
+        </form>
+
+
+
+
+
+
+\*challan form*/
+<form id="challanForm">
+    <label>Student Name:</label>
+    <input type="text" id="studentName" required><br><br>
+
+    <label>Roll No:</label>
+    <input type="text" id="rollNo" required><br><br>
+
+    <label>Grade:</label>
+    <input type="text" id="grade" required><br><br>
+
+    <label>Fee Type:</label>
+    <select id="feeType" required>
+      <option value="">-- Select Fee Type --</option>
+      <option value="Tuition Fee">Tuition Fee</option>
+      <option value="Admission Fee">Admission Fee</option>
+      <option value="Examination Fee">Examination Fee</option>
+    </select><br><br>
+
+    <button type="submit">Generate Challan</button>
+  </form>
+
+
+
+/*contact form*/
+<form>
+          <div class="form-row">
+            <input type="text" placeholder="Full Name *" required>
+            <input type="email" placeholder="Email Address *" required>
+          </div>
+          <div class="form-row">
+            <input type="text" placeholder="Phone Number">
+            <input type="text" placeholder="Subject *" required>
+          </div>
+          <textarea placeholder="Message *" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+
+/*script.js*/
+// Smooth scroll for navbar links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener("click", function(e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute("href")).scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+});
+
+// Admission form
+document.getElementById("admissionForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  // Collect form data
+  const studentName = document.getElementById("studentName").value.trim();
+  const parentName = document.getElementById("parentName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const grade = document.getElementById("grade").value;
+  const previousSchool = document.getElementById("previousSchool").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if (!studentName || !parentName || !email || !phone || !grade) {
+    alert("Please fill in all required fields.");
+    return;
+  }
+
+  // Build data object
+  const formData = {
+    studentName,
+    parentName,
+    email,
+    phone,
+    grade,
+    previousSchool,
+    message
+  };
+
+  try {
+    // Send data to backend
+    const response = await fetch("http://localhost:3000/apply", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(formData)
+    });
+
+    const result = await response.json();
+    alert(result.message); // ✅ show response from backend
+    this.reset(); // clear form on success
+  } catch (error) {
+    alert("❌ Failed to submit application. Please try again later.");
+    console.error(error);
+  }
+});
+
+async function loadApplications() {
+  try {
+    const response = await fetch("http://localhost:3000/applications");
+    const apps = await response.json();
+
+    let container = document.getElementById("applicationsList");
+    container.innerHTML = ""; // clear old content
+
+    apps.forEach(app => {
+      let div = document.createElement("div");
+      div.classList.add("application-item");
+      div.innerHTML = `
+        <h4>${app.studentName} (${app.grade})</h4>
+        <p><strong>Parent:</strong> ${app.parentName}</p>
+        <p><strong>Email:</strong> ${app.email}</p>
+        <p><strong>Phone:</strong> ${app.phone}</p>
+        <p><strong>Prev School:</strong> ${app.previousSchool || "N/A"}</p>
+        <p><strong>Message:</strong> ${app.message || "-"}</p>
+        <hr>
+      `;
+      container.appendChild(div);
+    });
+  } catch (error) {
+    console.error("❌ Failed to load applications", error);
+  }
+}

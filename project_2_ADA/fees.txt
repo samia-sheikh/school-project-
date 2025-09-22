@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fees & Challan</title>
+  <link rel="stylesheet" href="fees.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="fees.html">Fees</a></li>
+      <li><a href="fees.html#challan">Challan</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header>
+    <h1>Fee Management</h1>
+  </header>
+
+  <!-- Fees Section -->
+  <section id="fees">
+    <h2>Annual Fee Structure 2024-25</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Grade</th>
+          <th>Monthly Fee</th>
+          <th>Admission Fee</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Playgroup</td><td>PKR 12,000</td><td>PKR 20,000</td></tr>
+        <tr><td>Nursery</td><td>PKR 13,000</td><td>PKR 22,000</td></tr>
+        <tr><td>Kindergarten</td><td>PKR 14,000</td><td>PKR 23,000</td></tr>
+        <tr><td>Grade 1 - 2</td><td>PKR 15,000</td><td>PKR 25,000</td></tr>
+        <tr><td>Grade 3 - 5</td><td>PKR 18,000</td><td>PKR 30,000</td></tr>
+        <tr><td>Grade 6 - 8</td><td>PKR 22,000</td><td>PKR 35,000</td></tr>
+        <tr><td>Grade 9 - 10</td><td>PKR 25,000</td><td>PKR 40,000</td></tr>
+        <tr><td>O-Levels</td><td>PKR 30,000</td><td>PKR 50,000</td></tr>
+        <tr><td>A-Levels</td><td>PKR 35,000</td><td>PKR 55,000</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Challan Section -->
+  <section id="challan">
+    <h2>Generate Challan</h2>
+
+    <!-- Challan Form -->
+    <form id="challanForm">
+      <input type="text" id="studentName" placeholder="Student Name" required>
+      <input type="text" id="rollNo" placeholder="Roll No" required>
+
+      <!-- Grade dropdown -->
+      <select id="grade" required>
+        <option value="">Select Grade</option>
+        <option>Playgroup</option>
+        <option>Nursery</option>
+        <option>Kindergarten</option>
+        <option>Grade 1</option>
+        <option>Grade 2</option>
+        <option>Grade 3</option>
+        <option>Grade 4</option>
+        <option>Grade 5</option>
+        <option>Grade 6</option>
+        <option>Grade 7</option>
+        <option>Grade 8</option>
+        <option>Grade 9</option>
+        <option>Grade 10</option>
+        <option>O-Levels</option>
+        <option>A-Levels</option>
+      </select>
+
+      <select id="feeType" required>
+        <option value="">Select Fee Type</option>
+        <option value="Tuition">Tuition Fee</option>
+        <option value="Admission">Admission Fee</option>
+        <option value="Exam">Exam Fee</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <button type="submit">Generate Challan</button>
+    </form>
+
+    <!-- Challan Table -->
+    <table id="challanTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student Name</th>
+          <th>Roll No</th>
+          <th>Grade</th>
+          <th>Fee Type</th>
+          <th>Amount</th>
+          <th>Created At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Populated dynamically -->
+      </tbody>
+    </table>
+
+    <!-- Print Button -->
+    <button onclick="printChallans()">Print Challans</button>
+  </section>
+
+  <!-- Scripts -->
+  <script>
+    const feeData = {
+      "Playgroup": { tuition: 12000, admission: 20000 },
+      "Nursery": { tuition: 13000, admission: 22000 },
+      "Kindergarten": { tuition: 14000, admission: 23000 },
+      "Grade 1": { tuition: 15000, admission: 25000 },
+      "Grade 2": { tuition: 15000, admission: 25000 },
+      "Grade 3": { tuition: 18000, admission: 30000 },
+      "Grade 4": { tuition: 18000, admission: 30000 },
+      "Grade 5": { tuition: 18000, admission: 30000 },
+      "Grade 6": { tuition: 22000, admission: 35000 },
+      "Grade 7": { tuition: 22000, admission: 35000 },
+      "Grade 8": { tuition: 22000, admission: 35000 },
+      "Grade 9": { tuition: 25000, admission: 40000 },
+      "Grade 10": { tuition: 25000, admission: 40000 },
+      "O-Levels": { tuition: 30000, admission: 50000 },
+      "A-Levels": { tuition: 35000, admission: 55000 }
+    };
+
+    let challanId = 1;
+
+    document.getElementById("challanForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("studentName").value;
+      const roll = document.getElementById("rollNo").value;
+      const grade = document.getElementById("grade").value;
+      const feeType = document.getElementById("feeType").value;
+
+      let amount = 0;
+      if (feeType === "Tuition") {
+        amount = feeData[grade]?.tuition || 0;
+      } else if (feeType === "Admission") {
+        amount = feeData[grade]?.admission || 0;
+      } else if (feeType === "Exam") {
+        amount = 2000; // fixed exam fee
+      } else {
+        amount = 1000; // other charges
+      }
+
+      const table = document.querySelector("#challanTable tbody");
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${challanId++}</td>
+        <td>${name}</td>
+        <td>${roll}</td>
+        <td>${grade}</td>
+        <td>${feeType}</td>
+        <td>PKR ${amount}</td>
+        <td>${new Date().toLocaleString()}</td>
+      `;
+      table.appendChild(row);
+
+      document.getElementById("challanForm").reset();
+    });
+
+    function printChallans() {
+      const printContents = document.getElementById("challanTable").outerHTML;
+      const win = window.open('', '', 'height=700,width=900');
+      win.document.write('<html><head><title>Print Challans</title></head><body>');
+      win.document.write(printContents);
+      win.document.write('</body></html>');
+      win.document.close();
+      win.print();
+    }
+  </script>
+</body>
+</html>

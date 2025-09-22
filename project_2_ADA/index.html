@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia de Averroes</title>
+  <!-- <style>
+    .tour-btn {
+      padding: 12px 24px;
+      font-size: 16px;
+      background: #0073e6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+    }
+    .modal-content {
+      position: relative;
+      margin: 5% auto;
+      width: 80%;
+      max-width: 800px;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 30px;
+      color: #fff;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    iframe {
+      width: 100%;
+      height: 450px;
+      border: none;
+    }
+  </style>-->
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    section {
+      padding: 50px 20px;
+    }
+
+    /* About Us Section */
+    #about {
+      background: #f4f4f4;
+      text-align: center;
+    }
+
+    #about h2 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    #about p {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* Gallery Section */
+    #gallery {
+      background: #fff;
+      text-align: center;
+    }
+
+    #gallery h2 {
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+
+    .lightbox:target {
+      display: flex;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 30px;
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="./logo.jpg" alt="School Logo">
+      <div>
+        <h2>Academia de Averroes</h2>
+        <span>Cambridge Excellence</span>
+      </div>
+    </div>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="fees.html">Fees</a></li>
+    <!-- <li><a href="fees.html">Challan</a></li>-->
+
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <a href="admissions.html" class="btn-apply">Apply Now</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to <span>Academia de Averroes</span></h1>
+      <p>A prestigious Cambridge-based institution in Valencia Town, committed to nurturing academic excellence and character development.</p>
+      <div class="hero-buttons">
+        <a href="admissions.html" class="btn-primary">Apply for Admission</a>
+        <a href="https://www.facebook.com/share/v/1FNdku3bWv/" target="_blank" class="btn-secondary">  School Tour</a>
+      </div>
+    </div>
+  </section>
+ <!-- Button -->
+ <!-- <button class="tour-btn" onclick="openModal()">School Tour</button>
+
+  <!-- Modal -->
+ <!-- <div id="schoolTourModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>-->
+      <!-- Facebook Embed Video -->
+    <!--  <iframe 
+        src="https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/share/v/1FNdku3bWv/&show_text=false&width=800" 
+        width="800" height="450" style="border:none;overflow:hidden" 
+        scrolling="no" frameborder="0" allowfullscreen="true"
+        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+      </iframe>
+    </div>
+  </div>-->
+  <script src="script.js"></script>
+    <!-- Stats Section -->
+  <section class="stats">
+    <div class="stat-card">
+      <img src="./img15.jpg" alt="Graduation Icon">
+      <h2>15+</h2>
+      <p>Years of Excellence</p>
+    </div>
+    <div class="stat-card">
+      <img src="./img18.jpeg" alt="Students Icon">
+      <h2>500+</h2>
+      <p>Happy Students</p>
+    </div>
+    <div class="stat-card">
+      <img src="./img16.jpeg" alt="Success Icon">
+      <h2>95%</h2>
+      <p>Success Rate</p>
+    </div>
+    <div class="stat-card">
+      <img src="./img17.jpeg" alt="Teachers Icon">
+      <h2>50+</h2>
+      <p>Qualified Teachers</p>
+    </div>
+  </section>
+    <!-- About Section -->
+   <section>
+    <h2>About Our School</h2>
+    <p class="about-intro">
+      Academia de Averroes has been a beacon of educational excellence in Valencia Town for over 15 years, 
+      following the prestigious Cambridge curriculum.
+    </p>
+
+    <!-- Principal Section -->
+    <div class="principal-section">
+      <img src="./madam_ayesha.jpeg" alt="Principal Image"> <!-- Replace with real image -->
+      <div class="principal-text">
+        <span class="badge">Principal's Message</span>
+        <h3>Madam Ayesha Saqib</h3>
+        <p>
+          "At Academia de Averroes, we believe in nurturing not just academic excellence, 
+          but also character and values that will serve our students throughout their lives. 
+          Our Cambridge-based curriculum, combined with our dedicated faculty, 
+          ensures that every child receives the best possible education."
+        </p>
+        <p>
+          "We are committed to creating an environment where students can explore, 
+          discover, and achieve their full potential in preparation for their future endeavors."
+        </p>
+      </div>
+    </div>
+
+    <!-- Why Choose Section -->
+    <div class="choose-section">
+      <div class="choose-list">
+        <h2>Why Choose Academia de Averroes?</h2>
+        <ul>
+          <li>
+            <h4>Cambridge International Curriculum</h4>
+            <p>Following the prestigious Cambridge assessment system for world-class education.</p>
+          </li>
+          <li>
+            <h4>Experienced Faculty</h4>
+            <p>Highly qualified teachers dedicated to student success and development.</p>
+          </li>
+          <li>
+            <h4>Modern Facilities</h4>
+            <p>State-of-the-art classrooms and learning resources for enhanced education.</p>
+          </li>
+          <li>
+            <h4>Character Development</h4>
+            <p>Emphasis on moral values and character building alongside academic excellence.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="choose-image">
+        <img src="./class_room.jpg" alt="Modern Classroom"> <!-- Replace with real image -->
+        <h4 class="subtitle">Modern Learning Environment</h4>
+        <p>
+          Our classrooms are equipped with the latest technology and designed to foster 
+          collaborative learning and academic excellence.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- Gallery Section -->
+  <section id="gallery">
+    <h2>Our School in Pictures</h2>
+    <div class="gallery-grid">
+      <a href="#img1"><img src="./img1.jpg" alt="School Building"></a>
+      <a href="#img2"><img src="./img2.jpg" alt="Classroom"></a>
+      <a href="#img3"><img src="./img3.jpg" alt="Students"></a>
+      <a href="#img4"><img src="./img4.jpg" alt="Library"></a>
+      <a href="#img5"><img src="./img5.jpg" alt="Playground"></a>
+      <a href="#img6"><img src="./img6.jpg" alt="Laboratory"></a>
+      <a href="#img7"><img src="./img7.jpg" alt="Sports"></a>
+      <a href="#img8"><img src="./img8.jpg" alt="Assembly"></a>
+      <a href="#img9"><img src="./img9.jpg" alt="Events"></a>
+      <a href="#img9"><img src="./img10.jpg" alt="Events"></a>
+      <a href="#img9"><img src="./img12.jpg" alt=""></a>
+      <a href="#img5"><img src="./img5.jpg" alt="Playground"></a>
+     
+    </div>
+  </section>
+
+  <!-- Lightbox Images -->
+  <div id="img1" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="./img10.jpg" alt="">
+  </div>
+  <div id="img2" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="images/school2.jpg" alt="">
+  </div>
+  <div id="img3" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="images/school3.jpg" alt="">
+  </div>
+  <div id="img4" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="images/school4.jpg" alt="">
+  </div>
+  <div id="img5" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="images/school5.jpg" alt="">
+  </div>
+  <div id="img6" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="images/school6.jpg" alt="">
+  </div>
+  <div id="img7" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="images/school7.jpg" alt="">
+  </div>
+  <div id="img8" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="images/school8.jpg" alt="">
+  </div>
+  <div id="img9" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="images/school9.jpg" alt="">
+  </div>
+
+  <!-- admissions -->
+<!-- <div class="container">
+    <h1>Admissions</h1>
+    <p class="intro">Join our academic community and embark on a journey of excellence. 
+    We welcome students who are eager to learn and grow.</p>
+
+    <div class="admission-section">-->
+      
+      <!-- Admission Process -->
+    <!--  <div class="process">
+        <h2>Admission Process</h2>
+        <div class="step"><span>1</span> <strong>Submit Application</strong><br> Fill out the online application form with required documents.</div>
+        <div class="step"><span>2</span> <strong>Assessment Test</strong><br> Student assessment to determine academic readiness and placement.</div>
+        <div class="step"><span>3</span> <strong>Parent Interview</strong><br> Discussion with parents about school policies and student goals.</div>
+        <div class="step"><span>4</span> <strong>Enrollment</strong><br> Complete enrollment process and welcome to Academia de Averroes!</div>
+      </div>-->
+
+      <!-- Apply Form -->
+     <!-- <form id="admissionForm">
+  <input type="text" id="studentName" name="studentName" placeholder="Student Name *" required>
+  <input type="text" id="parentName" name="parentName" placeholder="Parent/Guardian Name *" required>
+  <input type="email" id="email" name="email" placeholder="Email Address *" required>
+  <input type="tel" id="phone" name="phone" placeholder="Phone Number *" required>
+
+  <select id="grade" name="grade" required>
+    <option value="">Select Grade *</option>
+    <option>Grade 1</option>
+    <option>Grade 2</option>
+    <option>Grade 3</option>
+    <option>Grade 4</option>
+    <option>Grade 5</option>
+  </select>
+
+  <input type="text" id="previousSchool" name="previousSchool" placeholder="Previous School">
+  <textarea id="message" name="message" placeholder="Additional Message"></textarea>
+
+  <button type="submit">Submit Application</button>
+</form>
+
+        <p class="note">* Required fields. We'll contact you within 48 hours to schedule an assessment.</p>
+      </div>
+    </div>
+    <section>
+  <h2>Submitted Applications</h2>
+  <div id="applicationsList"></div>
+  <button onclick="loadApplications()">🔄 Refresh</button>
+</section>-->
+
+    <!-- Required Documents -->
+    <!--<div class="required-docs">
+  <h2>Required Documents</h2>
+  <ul>
+    <li>📄 Birth Certificate</li>
+    <li>📄 Previous School Records</li>
+    <li>📷 Passport Size Photos</li>
+    <li>📄 Medical Certificate</li>
+  </ul>
+</div>
+  </div>
+
+  
+  <section class="fee-structure">
+    <div class="container1">
+      <h1>Fee Structure</h1>
+      <p class="intro">Transparent and competitive fee structure designed to provide exceptional value for world-class education.</p>-->
+    
+      <!-- Table -->
+    <!-- <div class="fee-table">
+        <h2>Annual Fee Structure 2024-25</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Grade/Level</th>
+              <th>Monthly Fee</th>
+              <th>Admission Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Prep - Grade 2</td>
+              <td>PKR 15,000</td>
+              <td>PKR 25,000</td>
+            </tr>
+            <tr>
+              <td>Grade 3 - Grade 5</td>
+              <td>PKR 18,000</td>
+              <td>PKR 30,000</td>
+            </tr>
+            <tr>
+              <td>Grade 6 - Grade 8</td>
+              <td>PKR 22,000</td>
+              <td>PKR 35,000</td>
+            </tr>
+            <tr>
+              <td>Grade 9 - Grade 10</td>
+              <td>PKR 25,000</td>
+              <td>PKR 40,000</td>
+            </tr>
+            <tr>
+              <td>O-Levels</td>
+              <td>PKR 30,000</td>
+              <td>PKR 50,000</td>
+            </tr>
+            <tr>
+              <td>A-Levels</td>
+              <td>PKR 35,000</td>
+              <td>PKR 55,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>-->
+
+      <!-- Additional Info -->
+   <!--  <div class="additional-info">
+        <h3>Additional Information:</h3>
+        <div class="info-grid">
+          <p>✔ Books and stationery included</p>
+          <p>✔ Laboratory and library fees included</p>
+          <p>✔ Sports and extracurricular activities</p>
+          <p>✔ Parent-teacher conferences included</p>
+        </div>
+        <div class="note">
+          <strong>Note:</strong> Fees are subject to change annually. Early bird discount of 10% available for payments made before June 30th.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="challan-section">
+  <div class="container">
+    <div class="challan-box">
+      <h2>🧾 Generate Fee Challan</h2>
+      <form>
+        <label>Student Name *</label>
+        <input type="text" placeholder="Enter student name" required>
+
+        <label>Roll Number *</label>
+        <input type="text" placeholder="Enter roll number" required>
+
+        <label>Grade/Class *</label>
+        <select required>
+          <option value="">Select Grade</option>
+          <option>Prep - Grade 2</option>
+          <option>Grade 3 - Grade 5</option>
+          <option>Grade 6 - Grade 8</option>
+          <option>Grade 9 - Grade 10</option>
+          <option>O-Levels</option>
+          <option>A-Levels</option>
+        </select>
+
+        <label>Fee Type *</label>
+        <select required>
+          <option value="">Select Fee Type</option>
+          <option>Monthly Fee</option>
+          <option>Admission Fee</option>
+          <option>Annual Charges</option>
+        </select>
+
+        <button type="submit" class="btn">🧾 Generate Challan</button>
+      </form>
+    </div>
+  </div>
+</section>-->
+
+<section class="payment-section">
+  <div class="container">
+    <div class="payment-box">
+      <h2>Payment Methods</h2>
+      <div class="methods">
+        <div class="method">
+          <div class="icon bank">🏦</div>
+          <div>
+            <h3>Bank Transfer</h3>
+            <p>Direct bank transfer available</p>
+          </div>
+        </div>
+        <div class="method">
+          <div class="icon online">💳</div>
+          <div>
+            <h3>Online Payment</h3>
+            <p>Secure online payment gateway</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bank-details">
+        <p><strong>Bank Details:</strong></p>
+        <p>Account Title: Academia de Averroes</p>
+        <p>Account No: 0123-456789-01</p>
+        <p>Bank: HBL Valencia Town Branch</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- contact-->
+<!--<section class="contact-section">
+  <div class="container">
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-subtitle">
+      Get in touch with us for admissions, inquiries, or any questions you may have. 
+      We're here to help you on your educational journey.
+    </p>
+
+    <div class="contact-grid">-->
+      <!-- Left Side -->
+    <!-- <div class="contact-info">
+        <h3>Get In Touch</h3>
+        <p>
+          Visit us, call us, or send us a message. Our admissions team is ready 
+          to assist you with all your questions about joining Academia de Averroes.
+        </p>
+
+        <div class="info-box">
+          <h4>Address</h4>
+          <p>Academia de Averroes<br>
+          Valencia Town, Lahore<br>
+          Punjab, Pakistan</p>
+        </div>
+
+        <div class="info-box">
+          <h4>Phone Numbers</h4>
+          <p>Main Office: +92 42 1234 5678<br>
+          Admissions: +92 42 8765 4321<br>
+          Emergency: +92 300 123 4567</p>
+        </div>
+
+        <div class="info-box">
+          <h4>Email Addresses</h4>
+          <p>
+            General Inquiries: info@academiaaverroes.edu.pk<br>
+            Admissions: admissions@academiaaverroes.edu.pk<br>
+            Principal: principal@academiaaverroes.edu.pk
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h4>Office Hours</h4>
+          <p>
+            Monday – Friday: 8:00 AM – 4:00 PM<br>
+            Saturday: 9:00 AM – 1:00 PM<br>
+            Sunday: Closed
+          </p>
+        </div>
+      </div>
+    -->
+      <!-- Right Side -->
+     <!-- <div class="contact-form">-->
+      <!--  <h3>Send us a Message</h3>
+        <form>
+          <div class="form-row">
+            <input type="text" placeholder="Full Name *" required>
+            <input type="email" placeholder="Email Address *" required>
+          </div>
+          <div class="form-row">
+            <input type="text" placeholder="Phone Number">
+            <input type="text" placeholder="Subject *" required>
+          </div>
+          <textarea placeholder="Message *" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+
+        <div class="quick-response">
+          <h4>Quick Response</h4>
+          <p>We typically respond to all inquiries within 24 hours during business days. For urgent matters, please call our main office directly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>-->
+ <!-- Visit Our Campus Section -->
+<!-- <section class="visit-campus">
+    <h2>Visit Our Campus</h2>
+    
+    <div class="visit-box">
+      <div class="visit-icon">📍</div>
+      <p class="visit-text">Interactive campus map and directions coming soon</p>
+      <p class="visit-subtext">Located in the heart of Valencia Town, easily accessible by public transport</p>
+    </div>
+
+    <button class="btn-yellow">Get Directions</button>
+  </section>-->
+   <!-- Footer Section -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+
+      <!-- About -->
+      <div>
+        <h3>Academia de Averroes</h3>
+        <p class="tagline">Cambridge Excellence</p>
+        <p>
+          Nurturing academic excellence and character development for over 15 years. 
+          A prestigious Cambridge-based institution committed to your child’s future.
+        </p>
+        <div class="social-icons">🌐 🐦 📸 ▶️</div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Admissions</a></li>
+          <li><a href="#">Fee Structure</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Academic Programs -->
+      <div>
+        <h4>Academic Programs</h4>
+        <ul>
+          <li>Primary School (Prep - Grade 5)</li>
+          <li>Middle School (Grade 6 - 8)</li>
+          <li>Secondary School (Grade 9 - 10)</li>
+          <li>Cambridge O-Levels</li>
+          <li>Cambridge A-Levels</li>
+        </ul>
+      </div>
+
+      <!-- Contact Information -->
+      <div>
+        <h4>Contact Information</h4>
+        <p>📍 Valencia Town, Lahore, Punjab, Pakistan</p>
+        <p>📞 +92 42 1234 5678</p>
+        <p>✉️ info@academiaaverroes.edu.pk</p>
+        <p><strong>Office Hours</strong><br>Mon - Fri: 8:00 AM - 4:00 PM<br>Sat: 9:00 AM - 1:00 PM</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+      <p>© 2024 Academia de Averroes. All rights reserved.</p>
+      <p>Principal: Madam Ayesha Saqib | Cambridge International School</p>
+      <p>
+        <a href="#">Privacy Policy</a> | 
+        <a href="#">Terms of Service</a> | 
+        <a href="#">Academic Calendar</a>
+      </p>
+    </div>
+
+  <script src="script.js"></script>
+ <!-- <script>
+    const modal = document.getElementById("schoolTourModal");
+    function openModal() {
+      modal.style.display = "block";
+    }
+    function closeModal() {
+      modal.style.display = "none";
+    }
+    window.onclick = function(event) {
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+  </script>-->
+</body>
+</html>

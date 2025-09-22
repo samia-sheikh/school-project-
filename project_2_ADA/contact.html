@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia de Averroes</title>
+  <!--<link rel="stylesheet" href="style.css">-->
+  <link rel="stylesheet" href="contact.css">
+
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="./logo.jpg" alt="School Logo">
+      <div>
+        <h2>Academia de Averroes</h2>
+        <span>Cambridge Excellence</span>
+      </div>
+    </div>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="fees.html">Fees</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+<a href="admissions.html" class="btn-apply">Apply Now</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to <span>Academia de Averroes</span></h1>
+      <p>A prestigious Cambridge-based institution in Valencia Town, committed to nurturing academic excellence and character development.</p>
+      <div class="hero-buttons">
+        <a href="#admission" class="btn-primary">Apply for Admission</a>
+        <a href="#tour" class="btn-secondary">School Tour</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+    <!-- Stats Section -->
+  <section class="stats">
+    <div class="stat-card">
+      <img src="./img15.jpg" alt="Graduation Icon">
+      <h2>15+</h2>
+      <p>Years of Excellence</p>
+    </div>
+    <div class="stat-card">
+      <img src="./img18.jpeg" alt="Students Icon">
+      <h2>500+</h2>
+      <p>Happy Students</p>
+    </div>
+    <div class="stat-card">
+      <img src="./img16.jpeg" alt="Success Icon">
+      <h2>95%</h2>
+      <p>Success Rate</p>
+    </div>
+    <div class="stat-card">
+      <img src="./img17.jpeg" alt="Teachers Icon">
+      <h2>50+</h2>
+      <p>Qualified Teachers</p>
+    </div>
+  </section>
+    
+  <!-- contact -->
+<section class="contact-section">
+  <div class="container">
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-subtitle">
+      Get in touch with us for admissions, inquiries, or any questions you may have. 
+      We're here to help you on your educational journey.
+    </p>
+
+    <div class="contact-grid">
+      <!-- Left Side -->
+      <div class="contact-info">
+        <h3>Get In Touch</h3>
+        <p>
+          Visit us, call us, or send us a message. Our admissions team is ready 
+          to assist you with all your questions about joining Academia de Averroes.
+        </p>
+
+        <div class="info-box">
+          <h4>Address</h4>
+          <p>Academia de Averroes<br>
+          Valencia Town, Lahore<br>
+          Punjab, Pakistan</p>
+        </div>
+
+        <div class="info-box">
+          <h4>Phone Numbers</h4>
+          <p>Main Office: +92 42 1234 5678<br>
+          Admissions: +92 42 8765 4321<br>
+          Emergency: +92 300 123 4567</p>
+        </div>
+
+        <div class="info-box">
+          <h4>Email Addresses</h4>
+          <p>
+            General Inquiries: info@academiaaverroes.edu.pk<br>
+            Admissions: admissions@academiaaverroes.edu.pk<br>
+            Principal: principal@academiaaverroes.edu.pk
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h4>Office Hours</h4>
+          <p>
+            Monday – Friday: 8:00 AM – 4:00 PM<br>
+            Saturday: 9:00 AM – 1:00 PM<br>
+            Sunday: Closed
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Side -->
+      <div class="contact-form">
+        <h3>Send us a Message</h3>
+        <form id="contactForm">
+  <div class="form-row">
+    <input type="text" name="full_name" id="full_name" placeholder="Full Name *" required>
+    <input type="email" name="email" id="contact_email" placeholder="Email Address *" required>
+  </div>
+  <div class="form-row">
+    <input type="text" name="phone" id="contact_phone" placeholder="Phone Number">
+    <input type="text" name="subject" id="contact_subject" placeholder="Subject *" required>
+  </div>
+  <textarea name="message" id="contact_message" placeholder="Message *" required></textarea>
+  <button type="submit">Send Message</button>
+</form>
+
+        <div class="quick-response">
+          <h4>Quick Response</h4>
+          <p>We typically respond to all inquiries within 24 hours during business days. For urgent matters, please call our main office directly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ <!-- Visit Our Campus Section -->
+  <section class="visit-campus">
+    <h2>Visit Our Campus</h2>
+    
+    <div class="visit-box">
+      <div class="visit-icon">📍</div>
+      <p class="visit-text">Interactive campus map and directions coming soon</p>
+      <p class="visit-subtext">Located in the heart of Valencia Town, easily accessible by public transport</p>
+    </div>
+
+    <button id="getDirectionsBtn"class="btn-yellow">Get Directions</button>
+  </section>
+<!--
+  <section id="visit-campus">
+    <div class="visit-box">
+      <div class="visit-icon">📍</div>
+  <h2>Visit Our Campus</h2>
+  <p>Located in the heart of Valencia Town, easily accessible by public transport.</p>
+    </div>
+  <button id="getDirectionsBtn" class="btn-yellow">Get Directions</button>-->
+  
+  <!-- Map container -->
+  <div id="map" style="margin-top:20px; display:none;">
+    <iframe
+      id="mapFrame"
+      width="100%"
+      height="400"
+      style="border:0; border-radius:10px;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+   <!-- Footer Section -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+
+      <!-- About -->
+      <div>
+        <h3>Academia de Averroes</h3>
+        <p class="tagline">Cambridge Excellence</p>
+        <p>
+          Nurturing academic excellence and character development for over 15 years. 
+          A prestigious Cambridge-based institution committed to your child’s future.
+        </p>
+        <div class="social-icons">🌐 🐦 📸 ▶️</div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Admissions</a></li>
+          <li><a href="#">Fee Structure</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Academic Programs -->
+      <div>
+        <h4>Academic Programs</h4>
+        <ul>
+          <li>Primary School (Prep - Grade 5)</li>
+          <li>Middle School (Grade 6 - 8)</li>
+          <li>Secondary School (Grade 9 - 10)</li>
+          <li>Cambridge O-Levels</li>
+          <li>Cambridge A-Levels</li>
+        </ul>
+      </div>
+
+      <!-- Contact Information -->
+      <div>
+        <h4>Contact Information</h4>
+        <p>📍 Valencia Town, Lahore, Punjab, Pakistan</p>
+        <p>📞 +92 42 1234 5678</p>
+        <p>✉️ info@academiaaverroes.edu.pk</p>
+        <p><strong>Office Hours</strong><br>Mon - Fri: 8:00 AM - 4:00 PM<br>Sat: 9:00 AM - 1:00 PM</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+      <p>© 2024 Academia de Averroes. All rights reserved.</p>
+      <p>Principal: Madam Ayesha Saqib | Cambridge International School</p>
+      <p>
+        <a href="#">Privacy Policy</a> | 
+        <a href="#">Terms of Service</a> | 
+        <a href="#">Academic Calendar</a>
+      </p>
+    </div>
+
+  <script src="contact.js"></script>
+</body>
+</html>

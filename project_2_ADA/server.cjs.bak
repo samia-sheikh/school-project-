@@ -1,0 +1,143 @@
+// server.cjs
+console.log(">>> server.cjs is running!");
+
+const express = require("express");
+const cors = require("cors");
+const sqlite3 = require("sqlite3").verbose();
+const path = require("path");
+
+const app = express();
+const PORT = 3000;
+
+// Middlewares
+app.use(cors());
+app.use(express.json());
+
+// Resolve absolute path of SQLite file
+const dbPath = path.resolve("school.db");
+console.log("Database location:", dbPath);
+
+// Connect to SQLite database (creates file if not exists)
+const db = new sqlite3.Database(dbPath, (err) => {
+  if (err) {
+    console.error("❌ Database error: ", err.message);
+  } else {
+    console.log("✅ Connected to SQLite database.");
+  }
+});
+
+/* ---------------- REGISTRATION TABLE ---------------- */
+db.run(`CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  studentName TEXT,
+  parentName TEXT,
+  email TEXT,
+  phone TEXT,
+  grade TEXT,
+  previousSchool TEXT,
+  message TEXT
+)`);
+
+// Save registration
+app.post("/register", (req, res) => {
+  const { studentName, parentName, email, phone, grade, previousSchool, message } = req.body;
+
+  db.run(
+    `INSERT INTO users (studentName, parentName, email, phone, grade, previousSchool, message)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [studentName, parentName, email, phone, grade, previousSchool, message],
+    function (err) {
+      if (err) {
+        console.error("❌ DB Insert Error: ", err.message);
+        return res.status(500).json({ message: "❌ Error saving registration." });
+      }
+      res.json({ message: "✅ Registration submitted successfully!", id: this.lastID });
+    }
+  );
+});
+
+// Fetch all registrations
+app.get("/register", (req, res) => {
+  db.all("SELECT * FROM users ORDER BY id DESC", [], (err, rows) => {
+    if (err) return res.status(500).json({ message: "❌ Failed to fetch registrations." });
+    res.json(rows);
+  });
+});
+
+/* ---------------- CHALLANS TABLE ---------------- */
+db.run(`CREATE TABLE IF NOT EXISTS challans (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  studentName TEXT NOT NULL,
+  rollNo TEXT NOT NULL,
+  grade TEXT NOT NULL,
+  feeType TEXT NOT NULL,
+  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)`);
+
+// Save challan
+app.post("/challan", (req, res) => {
+  const { studentName, rollNo, grade, feeType } = req.body;
+
+  if (!studentName || !rollNo || !grade || !feeType) {
+    return res.status(400).json({ message: "❌ Please fill all fields" });
+  }
+
+  db.run(
+    "INSERT INTO challans (studentName, rollNo, grade, feeType) VALUES (?, ?, ?, ?)",
+    [studentName, rollNo, grade, feeType],
+    function (err) {
+      if (err) {
+        console.error(err.message);
+        return res.status(500).json({ message: "❌ Failed to save challan" });
+      }
+      res.json({ message: "✅ Challan saved successfully!", id: this.lastID });
+    }
+  );
+});
+
+// Fetch challans
+app.get("/challans", (req, res) => {
+  db.all("SELECT * FROM challans ORDER BY createdAt DESC", [], (err, rows) => {
+    if (err) return res.status(500).json({ message: "❌ Failed to fetch challans" });
+    res.json(rows);
+  });
+});
+
+/* ---------------- CONTACT MESSAGES TABLE ---------------- */
+db.run(`CREATE TABLE IF NOT EXISTS contact_messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  full_name TEXT,
+  email TEXT,
+  phone TEXT,
+  subject TEXT,
+  message TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)`);
+
+// Save contact message
+app.post("/contact", (req, res) => {
+  const { full_name, email, phone, subject, message } = req.body;
+
+  db.run(
+    `INSERT INTO contact_messages (full_name, email, phone, subject, message)
+     VALUES (?, ?, ?, ?, ?)`,
+    [full_name, email, phone, subject, message],
+    function (err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ success: true, id: this.lastID });
+    }
+  );
+});
+
+// Fetch contact messages
+app.get("/contact", (req, res) => {
+  db.all("SELECT * FROM contact_messages ORDER BY created_at DESC", [], (err, rows) => {
+    if (err) return res.status(500).json({ message: "❌ Failed to fetch contact messages" });
+    res.json(rows);
+  });
+});
+
+/* ---------------- START SERVER ---------------- */
+app.listen(PORT, () => {
+  console.log(`🚀 Server running at http://localhost:${PORT}`);
+});

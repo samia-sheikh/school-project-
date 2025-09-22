@@ -1,0 +1,162 @@
+console.log(">>> server.js is running!");
+
+const express = require("express");
+const cors = require("cors");
+const sqlite3 = require("sqlite3").verbose();
+const path = require("path");
+
+const app = express();
+const PORT = 3000;
+
+// Middlewares
+app.use(cors());
+app.use(express.json());
+
+// Resolve absolute path of school.db
+const dbPath = path.resolve("school.db");
+console.log("Database location:", dbPath);
+
+// Connect to SQLite database (creates file if not exists)
+const db = new sqlite3.Database(dbPath, (err) => {
+  if (err) {
+    console.error("❌ Database error: ", err.message);
+  } else {
+    console.log("✅ Connected to SQLite database.");
+  }
+});
+
+// ---------------- APPLICATIONS TABLE ----------------
+db.run(`CREATE TABLE IF NOT EXISTS applications (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  studentName TEXT,
+  parentName TEXT,
+  email TEXT,
+  phone TEXT,
+  grade TEXT,
+  previousSchool TEXT,
+  message TEXT
+)`);
+
+// API endpoint to handle admission form submission
+app.post("/apply", (req, res) => {
+  const { studentName, parentName, email, phone, grade, previousSchool, message } = req.body;
+
+  db.run(
+    `INSERT INTO applications (studentName, parentName, email, phone, grade, previousSchool, message)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [studentName, parentName, email, phone, grade, previousSchool, message],
+    function (err) {
+      if (err) {
+        console.error("❌ DB Insert Error: ", err.message);
+        res.json({ message: "❌ Error saving application." });
+      } else {
+        res.json({ message: "✅ Application submitted successfully!", id: this.lastID });
+      }
+    }
+  );
+});
+
+// Fetch all applications
+app.get("/applications", (req, res) => {
+  db.all("SELECT * FROM applications ORDER BY id DESC", [], (err, rows) => {
+    if (err) {
+      console.error("❌ DB Fetch Error:", err.message);
+      res.status(500).json({ error: "❌ Failed to fetch applications." });
+    } else {
+      res.json(rows);
+    }
+  });
+});
+
+// ---------------- CHALLAN FORM CODE ----------------
+db.run(`
+  CREATE TABLE IF NOT EXISTS challans (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    studentName TEXT NOT NULL,
+    rollNo TEXT NOT NULL,
+    grade TEXT NOT NULL,
+    feeType TEXT NOT NULL,
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  )
+`);
+
+// Save challan
+app.post("/challan", (req, res) => {
+  const { studentName, rollNo, grade, feeType } = req.body;
+
+  if (!studentName || !rollNo || !grade || !feeType) {
+    return res.status(400).json({ message: "❌ Please fill all fields" });
+  }
+
+  db.run(
+    "INSERT INTO challans (studentName, rollNo, grade, feeType) VALUES (?, ?, ?, ?)",
+    [studentName, rollNo, grade, feeType],
+    function (err) {
+      if (err) {
+        console.error(err.message);
+        return res.status(500).json({ message: "❌ Failed to save challan" });
+      }
+      res.json({ message: "✅ Challan saved successfully!", id: this.lastID });
+    }
+  );
+});
+
+// Fetch challans
+app.get("/challans", (req, res) => {
+  db.all("SELECT * FROM challans ORDER BY createdAt DESC", [], (err, rows) => {
+    if (err) {
+      return res.status(500).json({ message: "❌ Failed to fetch challans" });
+    }
+    res.json(rows);
+  });
+});
+
+// ---------------- START SERVER ----------------
+app.listen(PORT, () => {
+  console.log(`🚀 Server running at http://localhost:${PORT}`);
+});
+
+// server.cjs
+const express = require("express");
+const sqlite3 = require("sqlite3").verbose();
+const cors = require("cors");
+const bodyParser = require("body-parser");
+
+const app = express();
+const PORT = 5000;
+
+app.use(cors());
+app.use(bodyParser.json());
+
+// Connect SQLite
+const db = new sqlite3.Database("./mydb.sqlite", (err) => {
+  if (err) console.error("DB Error:", err.message);
+  else console.log("Connected to SQLite");
+});
+
+// Create table
+db.run(`CREATE TABLE IF NOT EXISTS contact_messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  full_name TEXT,
+  email TEXT,
+  phone TEXT,
+  subject TEXT,
+  message TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)`);
+
+// Save contact message
+app.post("/contact", (req, res) => {
+  const { full_name, email, phone, subject, message } = req.body;
+
+  db.run(
+    `INSERT INTO contact_messages (full_name, email, phone, subject, message) VALUES (?, ?, ?, ?, ?)`,
+    [full_name, email, phone, subject, message],
+    function (err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ success: true, id: this.lastID });
+    }
+  );
+});
+
+app.listen(PORT, () => console.log(`Server running: http://localhost:${PORT}`));

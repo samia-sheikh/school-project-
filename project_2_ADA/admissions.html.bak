@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia de Averroes</title>
+  <!--<link rel="stylesheet" href="style.css">-->
+   <link rel="stylesheet" href="admissions.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="./logo.jpg" alt="School Logo">
+      <div>
+        <h2>Academia de Averroes</h2>
+        <span>Cambridge Excellence</span>
+      </div>
+    </div>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="fees.html">Fees</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+   <a href="admissions.html" class="btn-apply">Apply Now</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+   <!-- <div class="hero-content">
+      <h1>Welcome to <span>Academia de Averroes</span></h1>
+      <p>A prestigious Cambridge-based institution in Valencia Town, committed to nurturing academic excellence and character development.</p>
+      <div class="hero-buttons">
+        <a href="#admission" class="btn-primary">Apply for Admission</a>
+        <a href="#tour" class="btn-secondary">School Tour</a>
+      </div>
+    </div>-->
+  </section>
+
+  <script src="script.js"></script>
+    <!-- Stats Section -->
+  <section class="stats">
+    <div class="stat-card">
+      <img src="./img15.jpg" alt="Graduation Icon">
+      <h2>15+</h2>
+      <p>Years of Excellence</p>
+    </div>
+    <div class="stat-card">
+      <img src="./img18.jpeg" alt="Students Icon">
+      <h2>500+</h2>
+      <p>Happy Students</p>
+    </div>
+    <div class="stat-card">
+      <img src="./img16.jpeg" alt="Success Icon">
+      <h2>95%</h2>
+      <p>Success Rate</p>
+    </div>
+    <div class="stat-card">
+      <img src="./img17.jpeg" alt="Teachers Icon">
+      <h2>50+</h2>
+      <p>Qualified Teachers</p>
+    </div>
+  </section>
+    <!-- admissions -->
+  <div class="container">
+    <h1>Admissions</h1>
+    <p class="intro">Join our academic community and embark on a journey of excellence. 
+    We welcome students who are eager to learn and grow.</p>
+
+    <div class="admission-section">
+      
+      <!-- Admission Process -->
+      <div class="process">
+        <h2>Admission Process</h2>
+        <div class="step"><span>1</span> <strong>Submit Application</strong><br> Fill out the online application form with required documents.</div>
+        <div class="step"><span>2</span> <strong>Assessment Test</strong><br> Student assessment to determine academic readiness and placement.</div>
+        <div class="step"><span>3</span> <strong>Parent Interview</strong><br> Discussion with parents about school policies and student goals.</div>
+        <div class="step"><span>4</span> <strong>Enrollment</strong><br> Complete enrollment process and welcome to Academia de Averroes!</div>
+      </div>
+
+      <!-- Apply Form -->
+      <div class="apply-form">
+        <h2>Apply Now</h2>
+        <form id="admissionForm">
+          <input type="text" id="studentName" placeholder="Student Name *" required>
+          <input type="text" id="parentName" placeholder="Parent/Guardian Name *" required>
+          <input type="email" id="email" placeholder="Email Address *" required>
+          <input type="tel" id="phone" placeholder="Phone Number *" required>
+          <select id="grade" required>
+            <option value="">Select Grade *</option>
+             <option>Playgroup</option>
+              <option>Nursery</option>
+               <option>Kindergarten</option>
+            <option>Grade 1</option>
+            <option>Grade 2</option>
+            <option>Grade 3</option>
+            <option>Grade 4</option>
+            <option>Grade 5</option>
+             <option>Grade 6</option>
+              <option>Grade 7</option>
+               <option>Grade 8</option>
+                <option>Grade 9</option>
+                 <option>Grade 10</option>
+                  <option>O Level</option>
+                   <option>A Lavel</option>
+          </select>
+          <input type="text" id="previousSchool" placeholder="Previous School">
+          <textarea id="message" placeholder="Additional Message"></textarea>
+          <button type="submit">Submit Application</button>
+        </form>
+        <p class="note">* Required fields. We'll contact you within 48 hours to schedule an assessment.</p>
+      </div>
+    </div>
+
+    <!-- Required Documents -->
+    <div class="required-docs">
+  <h2>Required Documents</h2>
+  <ul>
+    <li>📄 Birth Certificate</li>
+    <li>📄 Previous School Records</li>
+    <li>📷 Passport Size Photos</li>
+    <li>📄 Medical Certificate</li>
+  </ul>
+</div>
+  </div>
+<!-- Footer Section -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+
+      <!-- About -->
+      <div>
+        <h3>Academia de Averroes</h3>
+        <p class="tagline">Cambridge Excellence</p>
+        <p>
+          Nurturing academic excellence and character development for over 15 years. 
+          A prestigious Cambridge-based institution committed to your child’s future.
+        </p>
+        <div class="social-icons">🌐 🐦 📸 ▶️</div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Admissions</a></li>
+          <li><a href="#">Fee Structure</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Academic Programs -->
+      <div>
+        <h4>Academic Programs</h4>
+        <ul>
+          <li>Primary School (Prep - Grade 5)</li>
+          <li>Middle School (Grade 6 - 8)</li>
+          <li>Secondary School (Grade 9 - 10)</li>
+          <li>Cambridge O-Levels</li>
+          <li>Cambridge A-Levels</li>
+        </ul>
+      </div>
+
+      <!-- Contact Information -->
+      <div>
+        <h4>Contact Information</h4>
+        <p>📍 Valencia Town, Lahore, Punjab, Pakistan</p>
+        <p>📞 +92 42 1234 5678</p>
+        <p>✉️ info@academiaaverroes.edu.pk</p>
+        <p><strong>Office Hours</strong><br>Mon - Fri: 8:00 AM - 4:00 PM<br>Sat: 9:00 AM - 1:00 PM</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+      <p>© 2024 Academia de Averroes. All rights reserved.</p>
+      <p>Principal: Madam Ayesha Saqib | Cambridge International School</p>
+      <p>
+        <a href="#">Privacy Policy</a> | 
+        <a href="#">Terms of Service</a> | 
+        <a href="#">Academic Calendar</a>
+      </p>
+    </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

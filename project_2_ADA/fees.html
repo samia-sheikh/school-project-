@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fees & Challan</title>
+  <link rel="stylesheet" href="fees.css">
+  <style>
+    /* Voucher Styling */
+    .voucher {
+      border: 2px dashed #000;
+      margin-bottom: 20px;
+      padding: 10px;
+      page-break-inside: avoid;
+    }
+
+    .slip {
+      border: 1px solid #000;
+      margin-bottom: 10px;
+      padding: 10px;
+    }
+
+    .slip-header {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .slip-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 5px;
+    }
+
+    .slip-table th,
+    .slip-table td {
+      border: 1px solid #000;
+      padding: 6px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* Form */
+    #challanForm {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    #challanForm input,
+    #challanForm select {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      flex: 1 1 180px;
+    }
+
+    #challanForm button {
+      padding: 10px 20px;
+      background: #2c3e50;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #challanForm button:hover {
+      background: #34495e;
+    }
+
+    /* Print Button */
+    .print-btn {
+      display: block;
+      margin: 0 auto;
+      padding: 10px 20px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background: #219150;
+    }
+
+    /* Print Styling */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #voucherContainer, #voucherContainer * {
+        visibility: visible;
+      }
+      #voucherContainer {
+        margin: 0;
+        padding: 0;
+      }
+      .print-btn, #challanForm, h2 {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="fees.html">Fees</a></li>
+      <li><a href="fees.html#challan">Challan</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header>
+    <h1>Fee Management</h1>
+  </header>
+
+  <!-- Fees Section -->
+  <section id="fees">
+    <h2>Annual Fee Structure 2024-25</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Grade</th>
+          <th>Monthly Fee</th>
+          <th>Admission Fee</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Playgroup</td><td>PKR 12,000</td><td>PKR 20,000</td></tr>
+        <tr><td>Nursery</td><td>PKR 13,000</td><td>PKR 22,000</td></tr>
+        <tr><td>Kindergarten</td><td>PKR 14,000</td><td>PKR 23,000</td></tr>
+        <tr><td>Grade 1 - 2</td><td>PKR 15,000</td><td>PKR 25,000</td></tr>
+        <tr><td>Grade 3 - 5</td><td>PKR 18,000</td><td>PKR 30,000</td></tr>
+        <tr><td>Grade 6 - 8</td><td>PKR 22,000</td><td>PKR 35,000</td></tr>
+        <tr><td>Grade 9 - 10</td><td>PKR 25,000</td><td>PKR 40,000</td></tr>
+        <tr><td>O-Levels</td><td>PKR 30,000</td><td>PKR 50,000</td></tr>
+        <tr><td>A-Levels</td><td>PKR 35,000</td><td>PKR 55,000</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Challan Section -->
+  <section id="challan">
+    <h2>Generate Challan</h2>
+
+    <!-- Challan Form -->
+   <form id="challanForm" onsubmit="return false;">
+
+      <input type="text" id="studentName" placeholder="Student Name" required>
+      <input type="text" id="rollNo" placeholder="Roll No" required>
+
+      <!-- Grade dropdown -->
+      <select id="grade" required>
+        <option value="">Select Grade</option>
+        <option>Playgroup</option>
+        <option>Nursery</option>
+        <option>Kindergarten</option>
+        <option>Grade 1</option>
+        <option>Grade 2</option>
+        <option>Grade 3</option>
+        <option>Grade 4</option>
+        <option>Grade 5</option>
+        <option>Grade 6</option>
+        <option>Grade 7</option>
+        <option>Grade 8</option>
+        <option>Grade 9</option>
+        <option>Grade 10</option>
+        <option>O-Levels</option>
+        <option>A-Levels</option>
+      </select>
+
+      <select id="feeType" required>
+        <option value="">Select Fee Type</option>
+        <option value="Tuition">Tuition Fee</option>
+        <option value="Admission">Admission Fee</option>
+        <option value="Exam">Exam Fee</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <button type="submit">Generate Challan</button>
+    </form>
+
+    <!-- Voucher Container -->
+    <div id="voucherContainer"></div>
+
+    <!-- Print Button -->
+    <button onclick="printChallans()" class="print-btn">Print Challan</button>
+  </section>
+  
+  <section class="payment-section">
+  <div class="container">
+    <div class="payment-box">
+      <h2>Payment Methods</h2>
+      <div class="methods">
+        <div class="method">
+          <div class="icon bank">🏦</div>
+          <div>
+            <h3>Bank Transfer</h3>
+            <p>Direct bank transfer available</p>
+          </div>
+        </div>
+        <div class="method">
+          <div class="icon online">💳</div>
+          <div>
+            <h3>Online Payment</h3>
+            <p>Secure online payment gateway</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bank-details">
+        <p><strong>Bank Details:</strong></p>
+        <p>Account Title: Ayesha Saqib</p>
+        <p>Account No: 0152-0095-000048-01-1</p>
+        <p>Bank: Bank Al-Habib </p>
+          <p>Branch:Valencia Town</p>
+          <form id="bankForm">
+  <label for="transactionId">Enter Transaction ID (after payment):</label>
+  <input type="text" id="transactionId" required />
+  <button type="submit">Submit Payment Proof</button>
+</form>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Scripts -->
+<script>
+  const feeData = {
+    "Playgroup": { tuition: 12000, admission: 20000 },
+    "Nursery": { tuition: 13000, admission: 22000 },
+    "Kindergarten": { tuition: 14000, admission: 23000 },
+    "Grade 1": { tuition: 15000, admission: 25000 },
+    "Grade 2": { tuition: 15000, admission: 25000 },
+    "Grade 3": { tuition: 18000, admission: 30000 },
+    "Grade 4": { tuition: 18000, admission: 30000 },
+    "Grade 5": { tuition: 18000, admission: 30000 },
+    "Grade 6": { tuition: 22000, admission: 35000 },
+    "Grade 7": { tuition: 22000, admission: 35000 },
+    "Grade 8": { tuition: 22000, admission: 35000 },
+    "Grade 9": { tuition: 25000, admission: 40000 },
+    "Grade 10": { tuition: 25000, admission: 40000 },
+    "O-Levels": { tuition: 30000, admission: 50000 },
+    "A-Levels": { tuition: 35000, admission: 55000 }
+  };
+
+  document.getElementById("challanForm").addEventListener("submit", async function(e) {
+    e.preventDefault(); // ✅ stop page reload
+
+    const name = document.getElementById("studentName").value.trim();
+    const roll = document.getElementById("rollNo").value.trim();
+    const grade = document.getElementById("grade").value;
+    const feeType = document.getElementById("feeType").value;
+
+    if (!name || !roll || !grade || !feeType) {
+      alert("⚠️ Please fill all fields!");
+      return;
+    }
+
+    let amount = 0;
+    if (feeType === "Tuition") {
+      amount = feeData[grade]?.tuition || 0;
+    } else if (feeType === "Admission") {
+      amount = feeData[grade]?.admission || 0;
+    } else if (feeType === "Exam") {
+      amount = 2000; // fixed exam fee
+    } else {
+      amount = 1000; // other charges
+    }
+
+    const date = new Date().toLocaleDateString();
+
+    // 1️⃣ Save to backend
+    try {
+      const response = await fetch("http://localhost:3000/challans", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ studentName: name, rollNo: roll, grade, feeType, amount })
+      });
+
+      const data = await response.json();
+      if (response.ok) {
+        console.log("✅ Saved to DB:", data.message);
+      } else {
+        console.error("❌ Server error:", data.message || data.error);
+      }
+    } catch (err) {
+      console.error("❌ Fetch error:", err);
+    }
+
+    // 2️⃣ Show voucher slips
+    const slipTypes = ["Bank Copy", "School Copy", "Student Copy"];
+    const slips = slipTypes.map(type => `
+      <div class="slip">
+        <div class="slip-header">${type}</div>
+        <table class="slip-table">
+          <tr><th>Student Name</th><td>${name}</td></tr>
+          <tr><th>Roll No</th><td>${roll}</td></tr>
+          <tr><th>Grade</th><td>${grade}</td></tr>
+          <tr><th>Fee Type</th><td>${feeType}</td></tr>
+          <tr><th>Amount</th><td>PKR ${amount}</td></tr>
+          <tr><th>Date</th><td>${date}</td></tr>
+        </table>
+      </div>
+    `).join("");
+
+    document.getElementById("voucherContainer").innerHTML = `<div class="voucher">${slips}</div>`;
+
+    // ✅ do not reset form automatically (so voucher stays)
+    // If you want to clear inputs manually: document.getElementById("challanForm").reset();
+  });
+
+  function printChallans() {
+    window.print();
+  }
+</script>
+
+
+<script>
+  //payment proof submission script
+  document.getElementById("bankForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const transactionId = document.getElementById("transactionId").value;
+
+    await fetch("http://localhost:3000/bank-payment", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ transactionId }),
+    });
+
+    alert("Your payment request has been submitted. We will verify soon.");
+  });
+</script>
+
+
+
+</body>
+</html>

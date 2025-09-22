@@ -1,0 +1,46 @@
+/* Print styles for challans */
+@media print {
+  /* Hide navigation, forms, and buttons */
+  nav, form, button {
+    display: none !important;
+  }
+
+  /* Center the challan content */
+  main {
+    box-shadow: none;
+    border: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  /* Make table print-friendly */
+  table {
+    border: 1px solid black;
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 12pt;
+  }
+
+  table th, table td {
+    border: 1px solid black;
+    padding: 6px;
+    text-align: center;
+  }
+
+  table thead {
+    background: #e5e7eb !important; /* light gray */
+    color: black !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  /* Page setup for A4 */
+  @page {
+    size: A4;
+    margin: 20mm;
+  }
+}
