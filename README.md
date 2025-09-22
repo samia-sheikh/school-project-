@@ -1,0 +1,1 @@
+<img width="1367" height="4594" alt="screencapture-file-C-Users-DELL-Desktop-samia-github-school-project-project-2-ADA-index-html-2025-09-22-09_21_35" src="https://github.com/user-attachments/assets/6dcfa670-97ec-4928-a61f-d401f4085162" />
